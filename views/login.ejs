@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wells Fargo - Sign On</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- FontAwesome for the eye icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-bg">
+  <header class="login-header">
+    <div class="logo">
+      <!-- Logo Layout -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="background-color: #D71E28; padding: 6px 12px; border-radius: 4px;">
+          <span style="color: #FFCD41; font-family: Georgia, 'Times New Roman', serif; font-size: 0.95rem; font-weight: bold; line-height: 1.1; display: block; text-align: center; letter-spacing: 0.5px;">WELLS<br>FARGO</span>
+        </div>
+        <div>
+          <div style="color: #D71E28; font-family: Arial, sans-serif; font-size: 1.3rem; font-weight: 900; letter-spacing: 1px;">WELLS FARGO</div>
+          <div style="color: #333; font-family: Arial, sans-serif; font-size: 0.6rem; font-weight: bold; letter-spacing: 1.5px;">TOGETHER WE'LL GO FAR</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-wrapper">
+    <div class="login-card">
+      <h2>Welcome to Wells Fargo Online</h2>
+      <p class="subtitle">Sign on to your account</p>
+      
+      <% if (error) { %><p class="error"><%= error %></p><% } %>
+      
+      <form method="POST" action="/login">
+        <label>Username</label>
+        <input name="username" type="text" required autofocus>
+        
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input name="password" type="password" id="passwordInput" required>
+          <i class="fa-solid fa-eye toggle-password" id="togglePassword" onclick="togglePassword()"></i>
+        </div>
+        
+        <div class="checkbox-row">
+          <input type="checkbox" id="remember">
+          <label for="remember" style="margin: 0;">Remember my username</label>
+        </div>
+        
+        <button type="submit">Sign On</button>
+      </form>
+      
+      <div class="login-links">
+        <a href="#">Forgot username or password?</a>
+        <a href="#">Enroll in Wells Fargo Online</a>
+        <a href="#">Security & Privacy</a>
+      </div>
+    </div>
+  </main>
+  
+  <footer class="login-footer">
+    <p>© 2026 Wells Fargo. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function togglePassword() {
+      const passwordInput = document.getElementById('passwordInput');
+      const toggleIcon = document.getElementById('togglePassword');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      }
+    }
+  </script>
+</body>
+</html>

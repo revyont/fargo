@@ -1,0 +1,591 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: #333;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* =========================================
+   REAL WELLS FARGO HEADER & NAV (DASHBOARD)
+   ========================================= */
+.wf-header {
+  background: #333;
+  color: #fff;
+  width: 100%;
+}
+.wf-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.wf-top-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.85rem;
+}
+.wf-top-links a {
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wf-top-links a:hover {
+  text-decoration: underline;
+}
+.btn-signoff {
+  background: none;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-signoff:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.wf-nav-bar {
+  background: #222;
+  display: flex;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-bottom: 2px solid #d71e28;
+}
+.wf-nav-bar a {
+  color: #ccc;
+  text-decoration: none;
+  padding: 15px 25px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-bottom: 4px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.wf-nav-bar a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+.wf-nav-bar a.active {
+  color: #fff;
+  border-bottom-color: #d71e28;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================
+   MAIN CONTENT AREA (DASHBOARD)
+   ========================================= */
+.wf-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  width: 100%;
+}
+.wf-breadcrumb {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+.wf-breadcrumb a {
+  color: #005a9c;
+  text-decoration: none;
+}
+
+.wf-page-header {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+}
+.wf-page-header h1 {
+  margin: 0 0 5px 0;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #222;
+}
+.wf-page-header p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Alert */
+.wf-alert {
+  background: #fdf3e1;
+  border: 1px solid #f5dab1;
+  color: #8a6d3b;
+  padding: 15px 20px;
+  border-radius: 4px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+.wf-alert i {
+  font-size: 1.3rem;
+  color: #d71e28;
+  margin-top: 2px;
+}
+
+/* Grid Layout */
+.wf-layout-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: start;
+  width: 100%;
+}
+.wf-accounts-col,
+.wf-sidebar-col {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Account Row */
+.wf-account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-left: 5px solid #d71e28;
+  border-radius: 4px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  width: 100%;
+}
+.wf-acc-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #222;
+}
+.wf-acc-num {
+  font-size: 0.9rem;
+  color: #666;
+  display: block;
+  margin-bottom: 12px;
+}
+.wf-acc-beneficiary {
+  font-size: 0.85rem;
+  color: #444;
+  background: #f4f4f4;
+  padding: 8px 12px;
+  border-radius: 4px;
+  display: inline-block;
+  line-height: 1.6;
+  border: 1px solid #e0e0e0;
+}
+
+.wf-acc-balance {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+.wf-bal-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #666;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+.wf-bal-amount {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #222;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.wf-bal-pending {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* Panels */
+.wf-panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  width: 100%;
+  min-width: 0;
+}
+.wf-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+  background: #f9f9f9;
+  border-radius: 4px 4px 0 0;
+}
+.wf-panel-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+.wf-panel-header a {
+  color: #005a9c;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.wf-panel h3 {
+  padding: 15px 20px;
+  margin: 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 1.1rem;
+  background: #f9f9f9;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+  display: block;
+  -webkit-overflow-scrolling: touch;
+}
+.wf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  min-width: 600px;
+}
+.wf-table th,
+.wf-table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+.wf-table th {
+  background: #fff;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #666;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #ddd;
+}
+.wf-table tbody tr:hover {
+  background: #f9f9f9;
+}
+.right {
+  text-align: right;
+}
+.neg {
+  color: #d71e28;
+}
+.pos {
+  color: #007a33;
+}
+
+/* Quick Actions & Forms */
+.wf-action-panel {
+  padding-bottom: 20px;
+}
+.wf-form {
+  padding: 20px;
+}
+.wf-form label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+}
+.wf-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+.wf-form button {
+  width: 100%;
+  padding: 12px;
+  background: #d71e28;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.wf-form button:hover {
+  background: #b8141d;
+}
+
+.wf-error-box {
+  margin: 0 20px;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  padding: 15px;
+  color: #721c24;
+  word-wrap: break-word;
+}
+.wf-error-box strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+}
+.wf-error-box p {
+  margin: 0 0 10px 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.wf-error-box a {
+  color: #721c24;
+  font-weight: bold;
+}
+
+/* Quick Links */
+.wf-link-list {
+  list-style: none;
+  padding: 15px 20px;
+  margin: 0;
+}
+.wf-link-list li {
+  margin-bottom: 15px;
+}
+.wf-link-list li:last-child {
+  margin-bottom: 0;
+}
+.wf-link-list a {
+  color: #005a9c;
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wf-link-list a:hover {
+  text-decoration: underline;
+}
+.wf-link-list i {
+  color: #666;
+  width: 20px;
+  text-align: center;
+}
+
+/* =========================================
+   LOGIN PAGE STYLES
+   ========================================= */
+body.login-bg {
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+.login-header {
+  background-color: #fff;
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+/* Adjusted to flex-start so it doesn't float weirdly on mobile */
+.login-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+.login-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 420px;
+  border-top: 4px solid #d71e28;
+}
+.login-card h2 {
+  margin: 0 0 5px 0;
+  font-size: 1.3rem;
+  color: #333;
+  font-weight: 600;
+}
+.login-card .subtitle {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+}
+.login-card label {
+  display: block;
+  margin: 15px 0 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+.login-card input[type="text"],
+.login-card input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+.login-card input[type="text"]:focus,
+.login-card input[type="password"]:focus {
+  outline: none;
+  border-color: #005a9c;
+  box-shadow: 0 0 0 2px rgba(0, 90, 156, 0.2);
+}
+.login-card .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  font-weight: normal;
+}
+.login-card button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 25px;
+  background-color: #d71e28;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.login-card button[type="submit"]:hover {
+  background-color: #b8141d;
+}
+.login-links {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+.login-links a {
+  color: #005a9c;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.login-links a:hover {
+  text-decoration: underline;
+}
+.login-footer {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+  font-size: 0.8rem;
+}
+.error {
+  color: #d71e28;
+  background: #fce8e8;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  border-left: 3px solid #d71e28;
+  margin-bottom: 15px;
+}
+
+/* NEW: Password Toggle Eye Icon */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-wrapper input {
+  padding-right: 40px !important;
+} /* Make room for the icon */
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+  font-size: 1.1rem;
+  transition: color 0.2s;
+}
+.toggle-password:hover {
+  color: #333;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (PHONES)
+   ========================================= */
+@media (max-width: 900px) {
+  .wf-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .wf-header-top {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+    text-align: center;
+  }
+  .wf-top-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .wf-nav-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 0;
+  }
+  .wf-nav-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .wf-nav-bar a {
+    padding: 12px 15px;
+    font-size: 0.85rem;
+  }
+  .wf-main {
+    padding: 15px;
+  }
+  .wf-account-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+  }
+  .wf-acc-balance {
+    text-align: left;
+  }
+  .wf-bal-amount {
+    font-size: 1.8rem;
+  }
+  .wf-error-box {
+    margin: 0;
+    padding: 10px;
+  }
+  .login-wrapper {
+    padding: 15px;
+  }
+  .login-card {
+    padding: 20px;
+  }
+}
