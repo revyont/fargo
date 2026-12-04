@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Card - Wells Fargo</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* CSS specifically for the beautiful card preview */
+    .card-preview {
+      background: linear-gradient(135deg, #1e1e1e, #333);
+      color: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 30px auto;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-preview::before {
+      content: ''; position: absolute; top: -50px; right: -50px;
+      width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;
+    }
+    .card-chip {
+      width: 45px; height: 35px; background: #e0c87a;
+      border-radius: 6px; margin-bottom: 20px; position: relative;
+    }
+    .card-chip::after {
+      content: ''; position: absolute; top: 5px; left: 10px;
+      width: 25px; height: 25px; border: 1px solid rgba(0,0,0,0.2); border-radius: 4px;
+    }
+    .card-number-display { font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 20px; font-family: monospace; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+    .card-label { font-size: 0.7rem; color: #aaa; text-transform: uppercase; margin-bottom: 3px; }
+    .card-value { font-size: 0.9rem; font-weight: bold; text-transform: uppercase; }
+    .wf-form input:focus { border-color: #D71E28; box-shadow: 0 0 0 2px rgba(215,30,40,0.2); outline: none; }
+  </style>
+</head>
+<body>
+  <header class="wf-header">
+    <div class="wf-header-top">
+      <div class="wf-logo">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="background-color: #D71E28; padding: 4px 8px; border-radius: 4px;">
+            <span style="color: #FFCD41; font-family: Georgia, 'Times New Roman', serif; font-size: 0.85rem; font-weight: bold; line-height: 1.1; display: block; text-align: center; letter-spacing: 0.5px;">WELLS<br>FARGO</span>
+          </div>
+          <div>
+            <div style="color: #D71E28; font-family: Arial, sans-serif; font-size: 1.1rem; font-weight: 900; letter-spacing: 1px;">WELLS FARGO</div>
+            <div style="color: #ccc; font-family: Arial, sans-serif; font-size: 0.5rem; font-weight: bold; letter-spacing: 1.5px;">TOGETHER WE'LL GO FAR</div>
+          </div>
+        </div>
+      </div>
+      <div class="wf-top-links">
+        <a href="/dashboard" style="font-size: 0.85rem;"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+        <form method="POST" action="/logout" style="display:inline;">
+          <button class="btn-signoff"><i class="fa-solid fa-power-off"></i> Sign Off</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="wf-main">
+    <div class="wf-breadcrumb" style="text-align: center;">
+      <h2 style="margin: 0 0 10px 0; color: #333;">Add a Payment Method</h2>
+      <p style="color: #666; font-size: 0.9rem;">You must link a valid card to enable instant external wire transfers.</p>
+    </div>
+
+    <div class="wf-layout-grid" style="grid-template-columns: 1fr; max-width: 500px; margin: 0 auto;">
+      <div class="wf-panel" style="border-top: 5px solid #D71E28;">
+        
+        <div style="padding: 30px 20px;">
+          
+          <!-- LIVE CARD PREVIEW -->
+          <div class="card-preview">
+            <div class="card-chip"></div>
+            <div class="card-number-display" id="preview-number">•••• •••• •••• ••••</div>
+            <div class="card-bottom">
+              <div>
+                <div class="card-label">Cardholder</div>
+                <div class="card-value" id="preview-name"><%= user.full_name %></div>
+              </div>
+              <div style="text-align: right;">
+                <div class="card-label">Expires</div>
+                <div class="card-value" id="preview-expiry">MM/YY</div>
+              </div>
+            </div>
+          </div>
+
+          <% if (error) { %>
+            <div class="error" style="margin-bottom: 20px;"><%= error %></div>
+          <% } %>
+
+          <form method="POST" action="/add-card" class="wf-form" style="padding: 0;">
+            
+            <div style="margin-bottom: 15px;">
+              <label>Card Number</label>
+              <input name="card_number" id="input-number" type="text" placeholder="0000 0000 0000 0000" maxlength="19" required oninput="updateCard()">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+              <div>
+                <label>Expiration (MM/YY)</label>
+                <input name="card_expiry" id="input-expiry" type="text" placeholder="MM/YY" maxlength="5" required oninput="updateCard()">
+              </div>
+              <div>
+                <label>CVV</label>
+                <input name="card_cvv" type="text" placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 14px;">Securely Link Card</button>
+
+          </form>
+        </div>
+      </div>
+      
+      <p style="text-align: center; font-size: 0.75rem; color: #888; margin-top: 20px;">
+        <i class="fa-solid fa-lock"></i> Your information is encrypted and securely stored.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    function updateCard() {
+      // Format Card Number
+      let num = document.getElementById('input-number').value.replace(/\s/g, '');
+      let formattedNum = num.match(/.{1,4}/g)?.join(' ') || '';
+      document.getElementById('input-number').value = formattedNum;
+      document.getElementById('preview-number').innerText = formattedNum || '•••• •••• •••• ••••';
+
+      // Format Expiry
+      let exp = document.getElementById('input-expiry').value;
+      document.getElementById('preview-expiry').innerText = exp || 'MM/YY';
+    }
+  </script>
+</body>
+</html>

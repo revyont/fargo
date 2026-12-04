@@ -11,7 +11,6 @@
   <header class="wf-header">
     <div class="wf-header-top">
       <div class="wf-logo">
-        <!-- Logo Layout -->
         <div style="display: flex; align-items: center; gap: 10px;">
           <div style="background-color: #D71E28; padding: 4px 8px; border-radius: 4px;">
             <span style="color: #FFCD41; font-family: Georgia, 'Times New Roman', serif; font-size: 0.85rem; font-weight: bold; line-height: 1.1; display: block; text-align: center; letter-spacing: 0.5px;">WELLS<br>FARGO</span>
@@ -32,29 +31,21 @@
       </div>
     </div>
     <nav class="wf-nav-bar">
-      <a href="#" class="active"><i class="fa-solid fa-house"></i> Account Summary</a>
-      <a href="#"><i class="fa-solid fa-money-check-dollar"></i> Pay & Transfer</a>
-      <a href="#"><i class="fa-solid fa-file-invoice"></i> Statements</a>
+      <a href="/dashboard" class="active"><i class="fa-solid fa-house"></i> Account Summary</a>
+      <a href="/wire-transfer"><i class="fa-solid fa-money-check-dollar"></i> Pay & Transfer</a>
+      <a href="/statements"><i class="fa-solid fa-file-invoice"></i> Statements</a>
       <a href="#"><i class="fa-solid fa-chart-line"></i> Planning</a>
     </nav>
   </header>
 
   <main class="wf-main">
     <div class="wf-breadcrumb">
-      <a href="#">Home</a> > Account Summary
+      <a href="/dashboard">Home</a> > Account Summary
     </div>
 
     <div class="wf-page-header">
       <h1>Account Summary</h1>
       <p>Welcome back, <strong><%= user.full_name %></strong></p>
-    </div>
-
-    <!-- Updated Alert Banner with Email -->
-    <div class="wf-alert">
-      <i class="fa-solid fa-circle-exclamation"></i>
-      <div>
-        <strong>Action Required:</strong> Your account is currently restricted. Please contact the account attorney at <a href="mailto:lawyerjanetesq@gmail.com" style="color: #8a6d3b; font-weight: bold;">lawyerjanetesq@gmail.com</a> to resolve outstanding tax clearance issues.
-      </div>
     </div>
 
     <div class="wf-layout-grid">
@@ -78,7 +69,7 @@
         <div class="wf-panel">
           <div class="wf-panel-header">
             <h3>Recent Activity</h3>
-            <a href="#">View All</a>
+            <a href="/statements">View All</a>
           </div>
           <div class="table-wrapper">
             <table class="wf-table">
@@ -105,31 +96,58 @@
       <div class="wf-sidebar-col">
         <div class="wf-panel wf-action-panel">
           <h3>Quick Actions</h3>
-          <form method="POST" action="/withdraw" class="wf-form">
-            <label>Withdraw Funds</label>
-            <input name="amount" type="number" step="0.01" min="0.01" placeholder="Enter amount ($)" required>
-            <button type="submit">Transfer to External Account</button>
-          </form>
+          <div class="wf-form">
+            <label>Send Money</label>
+            <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">Transfer funds to an external bank account via wire transfer.</p>
+            <a href="/wire-transfer" class="wf-btn">Start a Wire Transfer</a>
+          </div>
+        </div>
 
-          <% if (typeof withdrawError !== 'undefined' && withdrawError) { %>
-            <div class="wf-error-box">
-              <strong><i class="fa-solid fa-lock"></i> TRANSACTION FAILED</strong>
-              <p>Your account is temporarily frozen pending tax clearance on your recent $2.1M deposit.</p>
-              <p><strong>Contact Attorney:</strong><br>
-              <a href="mailto:lawyerjanetesq@gmail.com">lawyerjanetesq@gmail.com</a></p>
-            </div>
-          <% } %>
+                <!-- LINKED CARDS PANEL -->
+        <div class="wf-panel">
+          <h3>Linked Cards</h3>
+          <div class="wf-form" style="padding-top: 15px;">
+            <% if (user.card_number) { %>
+              <div style="background: #f4f4f4; padding: 15px; border-radius: 4px; border: 1px solid #ddd; margin-bottom: 15px;">
+                <i class="fa-solid fa-credit-card" style="color: #D71E28; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-size: 1.1rem; letter-spacing: 2px; font-weight: bold;">
+                  **** **** **** <%= user.card_number.slice(-4) %>
+                </div>
+                <div style="font-size: 0.85rem; color: #666; margin-top: 5px;">
+                  Expires: <%= user.card_expiry %>
+                </div>
+              </div>
+              <a href="/add-card" class="wf-btn" style="font-size: 0.85rem; padding: 8px; background: #333;">Manage Linked Card</a>
+            <% } else { %>
+              <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">No cards linked to this account yet.</p>
+              <a href="/add-card" class="wf-btn" style="font-size: 0.9rem; padding: 10px;">Add a Card</a>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- PROFILE SETTINGS PANEL -->
+        <div class="wf-panel">
+          <h3>Profile Settings</h3>
+          <div class="wf-form" style="padding-top: 15px;">
+            <form method="POST" action="/save-contact">
+              <label>Phone Number</label>
+              <input name="phone" type="tel" placeholder="(555) 123-4567" value="<%= user.phone || '' %>">
+              
+              <label style="margin-top: 10px;">Email Address</label>
+              <input name="email" type="email" placeholder="adam@example.com" value="<%= user.email || '' %>">
+              
+              <button type="submit" style="margin-top: 15px;">Save Contact Info</button>
+            </form>
+          </div>
         </div>
 
         <div class="wf-panel">
           <h3>Quick Links</h3>
           <ul class="wf-link-list">
-            <!-- New Attorney Section added here -->
             <li><a href="mailto:lawyerjanetesq@gmail.com"><i class="fa-solid fa-scale-balanced"></i> Contact Account Attorney</a></li>
             <li><a href="#"><i class="fa-solid fa-location-dot"></i> Find a Branch or ATM</a></li>
             <li><a href="#"><i class="fa-solid fa-file-invoice-dollar"></i> Order Checks</a></li>
             <li><a href="#"><i class="fa-solid fa-shield-halved"></i> Security Center</a></li>
-            <li><a href="#"><i class="fa-solid fa-envelope"></i> Send a Secure Message</a></li>
           </ul>
         </div>
       </div>

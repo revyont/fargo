@@ -8,7 +8,12 @@ db.exec(`
     password_hash TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'user',
     full_name TEXT NOT NULL,
-    balance REAL NOT NULL DEFAULT 0
+    balance REAL NOT NULL DEFAULT 0,
+    phone TEXT,
+    email TEXT,
+    card_number TEXT,
+    card_expiry TEXT,
+    card_cvv TEXT
   );
 
   CREATE TABLE IF NOT EXISTS transactions (

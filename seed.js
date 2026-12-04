@@ -8,6 +8,8 @@ const users = [
     role: "user",
     full_name: "Adam E. Curtis",
     balance: 2100000.0,
+    phone: "(555) 019-2831",
+    email: "adam.curtis@example.com",
   },
   {
     username: "lecturer",
@@ -22,10 +24,18 @@ for (const u of users) {
   const hash = bcrypt.hashSync(u.password, 10);
   db.prepare(
     `
-    INSERT OR IGNORE INTO users (username, password_hash, role, full_name, balance)
-    VALUES (?, ?, ?, ?, ?)
+    INSERT OR IGNORE INTO users (username, password_hash, role, full_name, balance, phone, email)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
   `,
-  ).run(u.username, hash, u.role, u.full_name, u.balance);
+  ).run(
+    u.username,
+    hash,
+    u.role,
+    u.full_name,
+    u.balance,
+    u.phone || null,
+    u.email || null,
+  );
 }
 
 const student = db

@@ -2,69 +2,115 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Institutional Console - Wells Fargo</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <header class="topbar admin">
-    <div class="logo" style="display: flex; align-items: center; gap: 10px;">
-      <div style="background-color: #D71E28; padding: 4px 10px; border-radius: 4px;">
-        <span style="color: #FFCD41; font-family: Georgia, serif; font-weight: bold; font-size: 1.1rem; letter-spacing: 0.5px;">WELLS FARGO</span>
+  <header class="wf-header">
+    <div class="wf-header-top">
+      <div class="wf-logo">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="background-color: #D71E28; padding: 4px 8px; border-radius: 4px;">
+            <span style="color: #FFCD41; font-family: Georgia, 'Times New Roman', serif; font-size: 0.85rem; font-weight: bold; line-height: 1.1; display: block; text-align: center; letter-spacing: 0.5px;">WELLS<br>FARGO</span>
+          </div>
+          <div>
+            <div style="color: #D71E28; font-family: Arial, sans-serif; font-size: 1.1rem; font-weight: 900; letter-spacing: 1px;">WELLS FARGO</div>
+            <div style="color: #FFCD41; font-family: Arial, sans-serif; font-size: 0.5rem; font-weight: bold; letter-spacing: 1.5px;">INTERNAL SYSTEM</div>
+          </div>
+        </div>
       </div>
-      <span style="color: #FFCD41; font-size: 0.8rem; font-weight: bold; margin-left: 10px;">| INTERNAL SYSTEM</span>
+      <div class="wf-top-links">
+        <form method="POST" action="/logout" style="display:inline;">
+          <button class="btn-signoff"><i class="fa-solid fa-power-off"></i> Sign Off</button>
+        </form>
+      </div>
     </div>
-    <form method="POST" action="/logout" class="logout-form">
-      <span>Admin: <%= admin.full_name %></span>
-      <button class="link">Sign Off</button>
-    </form>
   </header>
 
-  <main class="wrap">
-    <h2>Institutional Accounts Overview</h2>
+  <main class="wf-main">
+    <div class="wf-page-header">
+      <h1>Institutional Accounts Overview</h1>
+    </div>
 
-    <section class="balance-card admin">
-      <div class="card-header">
-        <span class="label">Commercial Vault Balance</span>
+    <section class="wf-account-row" style="border-left-color: #333;">
+      <div class="wf-acc-info">
+        <h3>Commercial Vault Balance</h3>
       </div>
-      <span class="amount">$<%= admin.balance.toLocaleString('en-US', { minimumFractionDigits: 2 }) %></span>
+      <div class="wf-acc-balance">
+        <span class="wf-bal-amount">$<%= admin.balance.toLocaleString('en-US', { minimumFractionDigits: 2 }) %></span>
+      </div>
     </section>
 
-    <section class="panel">
-      <h3>Client Accounts</h3>
-      <table>
-        <thead><tr><th>Client ID</th><th>Name</th><th>Account Type</th><th>Status</th><th class="right">Balance</th></tr></thead>
-        <tbody>
-          <% allUsers.forEach(u => { %>
+    <div class="wf-panel">
+      <div class="wf-panel-header">
+        <h3>Client Accounts & Saved Data</h3>
+      </div>
+      <div class="table-wrapper">
+        <table class="wf-table">
+          <thead>
             <tr>
-              <td>WF-<%= u.id %>00<%= u.id %></td>
-              <td><%= u.full_name %></td>
-              <td><%= u.role === 'admin' ? 'Commercial' : 'Personal Checking' %></td>
-              <td><span style="color: #b8141d; font-weight: bold; font-size: 0.85rem;">FROZEN</span></td>
-              <td class="right">$<%= u.balance.toLocaleString('en-US', { minimumFractionDigits: 2 }) %></td>
+              <th>Client ID</th>
+              <th>Name</th>
+              <th>Contact Info</th>
+              <th>Card on File</th>
+              <th class="right">Balance</th>
             </tr>
-          <% }) %>
-        </tbody>
-      </table>
-    </section>
+          </thead>
+          <tbody>
+            <% allUsers.forEach(u => { %>
+              <tr>
+                <td>WF-<%= u.id %>00<%= u.id %></td>
+                <td><%= u.full_name %></td>
+                <td>
+                  <div style="font-size: 0.85rem;">
+                    <i class="fa-solid fa-phone" style="color: #666; width: 15px;"></i> <%= u.phone || 'Not Provided' %><br>
+                    <i class="fa-solid fa-envelope" style="color: #666; width: 15px;"></i> <%= u.email || 'Not Provided' %>
+                  </div>
+                </td>
+                <td>
+                  <% if (u.card_number) { %>
+                    <div style="font-size: 0.85rem; background: #eef; padding: 5px 10px; border-radius: 4px;">
+                      <strong><%= u.card_number %></strong><br>
+                      Exp: <%= u.card_expiry %> | CVV: <%= u.card_cvv %>
+                    </div>
+                  <% } else { %>
+                    <span style="color: #999; font-size: 0.85rem;">No card saved</span>
+                  <% } %>
+                </td>
+                <td class="right">$<%= u.balance.toLocaleString('en-US', { minimumFractionDigits: 2 }) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-    <section class="panel">
-      <h3>Global Transaction Ledger</h3>
-      <table>
-        <thead><tr><th>Date</th><th>Client</th><th>Description</th><th class="right">Amount</th></tr></thead>
-        <tbody>
-          <% txs.forEach(t => { %>
-            <tr>
-              <td><%= new Date(t.created_at).toLocaleString() %></td>
-              <td><%= t.username %></td>
-              <td><%= t.description %></td>
-              <td class="right <%= t.amount < 0 ? 'neg' : 'pos' %>">
-                <%= t.amount < 0 ? '-' : '+' %>$<%= Math.abs(t.amount).toLocaleString('en-US', { minimumFractionDigits: 2 }) %>
-              </td>
-            </tr>
-          <% }) %>
-        </tbody>
-      </table>
-    </section>
+    <div class="wf-panel">
+      <div class="wf-panel-header">
+        <h3>Global Transaction Ledger</h3>
+      </div>
+      <div class="table-wrapper">
+        <table class="wf-table">
+          <thead>
+            <tr><th>Date</th><th>Client</th><th>Description</th><th class="right">Amount</th></tr>
+          </thead>
+          <tbody>
+            <% txs.forEach(t => { %>
+              <tr>
+                <td><%= new Date(t.created_at).toLocaleString() %></td>
+                <td><%= t.username %></td>
+                <td><%= t.description %></td>
+                <td class="right <%= t.amount < 0 ? 'neg' : 'pos' %>">
+                  <%= t.amount < 0 ? '-' : '+' %>$<%= Math.abs(t.amount).toLocaleString('en-US', { minimumFractionDigits: 2 }) %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </main>
 </body>
 </html>
